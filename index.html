@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AI plant doctor test</title>
+<meta name="claude:search" content="A student science project web app that checks a plant from a leaf photo and three soil moisture readings, then suggests what to do first. It has a home page, a plant checker with sample plants, a results page with bar charts and a page on how it works. Deep green with a red bean flower accent and drawn potted beans. Also called a plant health checker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d2a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:Familjen;src:url(lib/font.woff2) format("woff2");font-weight:400 700}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2017);--ink:light-dark(#14251c,#eef6ea);--soft:light-dark(#e7f1df,#16352a);--line:light-dark(#a9c1a2,#3d6450);--mute:light-dark(#4a5f52,#b2c8b6);--deep:#123d2a;--red:light-dark(#c62f22,#ff8472);--btn:#c62f22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Familjen,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0 0 .6em;text-wrap:pretty}h1{font-size:clamp(34px,7vw,52px);line-height:1.05}h2{font-size:clamp(28px,5vw,38px);line-height:1.1}h3{font-size:20px;line-height:1.25}
+section{padding:clamp(24px,4vw,56px) max(16px,calc((100% - 1040px)/2))}section[hidden]{display:none!important}
+p{max-width:64ch}small,.mute{color:var(--mute);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:10px;background:var(--btn);color:#fff;font:600 17px/1.2 Familjen,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn.two{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav{position:sticky;top:0;z-index:2;display:flex;justify-content:center;background:#0d2f20}
+nav a{flex:0 1 150px;padding:14px 6px;color:#d9ead2;text-align:center;text-decoration:none;font-size:16px;line-height:20px;border-bottom:4px solid transparent}nav a[aria-current]{color:#fff;font-weight:700;border-color:#ff7a66}
+nav a:focus-visible{outline-color:#fff;outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav aria-label="Pages"><a href="#home">Home</a><a href="#check">Check</a><a href="#results">Results</a><a href="#how">How</a></nav>
+<main>
+
+<style>#home{background:var(--deep);color:#f3faee;min-height:calc(100svh - 52px);display:grid;align-content:center;gap:20px}#home p{font-size:19px}#home .pic{max-width:760px;width:100%;justify-self:center}#home small{color:#c3d9bd}.row{display:flex;flex-wrap:wrap;gap:12px}
+@media(min-width:680px){#home{grid-template-columns:1fr 1fr;align-items:center;gap:36px}}</style>
+<section id="home">
+<div><h1>Can you trust an AI plant doctor?</h1><p>I'm testing whether AI can spot a struggling vegetable plant, and whether the soil can warn us first.</p><div class="row"><a class="btn" href="#check">Check my plant</a></div><p style="margin-top:18px"><small>Student science project. It can make mistakes.</small></p></div>
+<svg class="pic" id="hero" viewBox="0 0 420 300" role="img" aria-label="A healthy bean plant beside a drooping one"></svg>
+</section>
+
+<style>#check .cols{display:grid;gap:28px}@media(min-width:760px){#check .cols{grid-template-columns:1.1fr 1fr;align-items:start}}
+fieldset{border:0;padding:0;margin:0 0 26px}legend,label.t{display:block;font-weight:700;font-size:19px;margin-bottom:8px;padding:0}
+select,input[type=number]{width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:17px Familjen,system-ui,sans-serif}
+#samples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}#samples button{padding:6px 2px 8px;border:2px solid transparent;border-radius:10px;background:var(--soft);color:var(--ink);font:15px/1.2 Familjen,system-ui,sans-serif;cursor:pointer}#samples button[aria-pressed=true]{border-color:var(--red);font-weight:700}#samples svg{display:block;width:100%}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.three label{font-size:15px}
+#photo{display:none;width:100%;max-height:300px;object-fit:contain;background:var(--soft);border-radius:10px;margin-bottom:12px}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:60px}.file:focus-within{outline:3px solid var(--red);outline-offset:2px}
+#out{background:var(--deep);color:#f3faee;border-radius:14px;padding:24px}#out h2{font-size:30px}#out .todo{font-size:19px}#out dl{margin:18px 0 0;display:grid;gap:12px}#out dt{color:#c3d9bd;font-size:15px}#out dd{margin:0}#out .mode{display:inline-block;background:#ffd9d2;color:#6d150c;border-radius:6px;padding:4px 10px;font-size:15px;margin-bottom:14px}#out small{color:#c3d9bd}
+.track{height:10px;background:#2c5b43;border-radius:5px;margin-top:6px;overflow:hidden}.track i{display:block;height:100%;background:#a8dc7f}#err{color:var(--red);font-weight:600;min-height:1.5em;margin:0}</style>
+<section id="check" hidden>
+<h2>Check my plant</h2>
+<div class="cols"><form id="form" novalidate>
+<fieldset><label class="t" for="plant">Plant</label><select id="plant"></select></fieldset>
+<fieldset><legend>Photo</legend><p class="mute" id="photoHelp"></p><div id="samples"></div><img id="photo" alt="Your plant photo"><div class="row"><span class="btn two file">Take a photo<input type="file" id="camera" accept="image/*" capture="environment" aria-label="Take a photo"></span><span class="btn two file">Choose a photo<input type="file" id="gallery" accept="image/*" aria-label="Choose a photo"></span></div></fieldset>
+<fieldset><legend>Soil meter, 1 (dry) to 10 (wet)</legend><div class="three"><label>2 days ago<input type="number" id="soil0" min="1" max="10" step="0.5" inputmode="decimal"></label><label>Yesterday<input type="number" id="soil1" min="1" max="10" step="0.5" inputmode="decimal"></label><label>Today<input type="number" id="soil2" min="1" max="10" step="0.5" inputmode="decimal"></label></div><p class="mute" style="margin:8px 0 0">No meter? Leave these blank.</p></fieldset>
+<p id="err" role="alert"></p>
+<div class="row"><button class="btn" id="go">Check this plant</button><button class="btn two" type="button" id="reset">Start again</button></div></form>
+<div id="out" aria-live="polite"></div></div>
+</section>
+
+<style>.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 92px;gap:12px;align-items:center;margin:10px 0}.bar b{font-weight:400}.bar div{height:30px;background:var(--soft);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:light-dark(#2f7d4c,#7cc48d)}.bar.alt i{background:var(--red)}#results h3{margin-top:30px}
+@media(max-width:480px){.bar{grid-template-columns:104px minmax(0,1fr) 74px;gap:8px;font-size:15px}}</style>
+<section id="results" hidden><h2>What I found</h2><p id="status"></p>
+<h3>Which AI was right more often?</h3><p class="mute">Model A learned from plain photos. Model B learned from varied photos.</p><div id="acc"></div>
+<h3>Which warned me before my eyes did?</h3><p class="mute">Average days gained before I could see drooping.</p><div id="days"></div></section>
+
+<style>#how ol{padding-left:1.3em;max-width:64ch}#how li{margin-bottom:10px}details{margin-top:28px;border-top:2px solid var(--line);padding-top:16px}summary{font-weight:700;font-size:19px;cursor:pointer;min-height:44px}</style>
+<section id="how" hidden><h2>How it works</h2>
+<ol><li><b>The photo AI</b> learned from labelled plant photos. It picks healthy, thirsty, or yellow or spotted, and gives its confidence.</li><li><b>The droop prediction</b> uses three soil readings and the droop level measured from test plants.</li><li><b>The advice</b> follows rules written by a person. That part isn't AI.</li></ol>
+<h3>Your photos stay on your device</h3><p>The AI runs inside this page. Photos aren't uploaded or saved. Your soil readings are remembered on this device until you press Start again.</p>
+<h3>What it can't do</h3><p>It can't name the plant, confirm a disease or replace an expert. It only knows the kinds of plants it was trained on.</p>
+<h3>How AI tools helped</h3><p>Claude, an AI assistant, helped write this app's code. The experiment, photos, measurements and conclusions are the student's own work.</p>
+<details><summary>For the student: try your AI model</summary><p>In Teachable Machine, export the model for TensorFlow.js and download it. Unzip it, then choose all three files together: model.json, weights.bin and metadata.json.</p><span class="btn two file">Choose the 3 model files<input type="file" id="modelFiles" multiple accept=".json,.bin" aria-label="Choose the 3 model files"></span><p id="modelMsg" role="status" style="margin-top:12px"></p></details></section>
+</main>
+<script src="settings.js"></script><script src="rules.js"></script><script src="app.js"></script>
+</body></html>
